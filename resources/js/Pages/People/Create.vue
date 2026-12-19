@@ -11,6 +11,8 @@
         <div class="form-section">
           <h2>פרטים אישיים</h2>
 
+          <PhotoPicker v-model="form.profile_photo" />
+
           <div class="form-row">
             <div class="form-group">
               <label>שם פרטי *</label>
@@ -197,6 +199,7 @@ import { ref, computed } from 'vue'
 import { Link, useForm } from '@inertiajs/vue3'
 import AppLayout from '@/Layouts/AppLayout.vue'
 import GregorianField from '@/Components/GregorianField.vue'
+import PhotoPicker from '@/Components/PhotoPicker.vue'
 import { gregorianToHebrew, hebrewToGregorian } from '@/utils/hebrewDate'
 
 function syncHeb(gKey, hKey)  { const v = gregorianToHebrew(form[gKey]); if (v) form[hKey] = v }
@@ -221,6 +224,7 @@ const form = useForm({
   current_occupation: '',
   bio: '',
   city: '',
+  profile_photo: null,
   parent_ids: [],
   spouse_id: null,
   children: [],

@@ -443,6 +443,7 @@
         </div>
 
         <div v-if="parentTab === 'new'">
+          <PhotoPicker v-model="parentForm.photo" />
           <div class="form-row">
             <div class="form-group">
               <label>שם פרטי *</label>
@@ -513,6 +514,7 @@
         </div>
 
         <div v-if="spouseTab === 'new'">
+          <PhotoPicker v-model="spouseForm.photo" />
           <div class="form-row">
             <div class="form-group">
               <label>שם פרטי *</label>
@@ -603,6 +605,7 @@
         <h3>הוספת אח/אחות ל{{ person.full_name }}</h3>
         <p class="modal-info" v-if="parents.length">יקבל/ת את אותם הורים: {{ parents.map(p => p.full_name).join(', ') }}</p>
 
+        <PhotoPicker v-model="siblingForm.photo" />
         <div class="form-row">
           <div class="form-group">
             <label>שם פרטי *</label>
@@ -647,6 +650,7 @@
     <div v-if="showAddChild" class="modal-overlay" @click.self="showAddChild = false">
       <div class="modal" dir="rtl">
         <h3>הוספת ילד/ה ל{{ person.full_name }}</h3>
+        <PhotoPicker v-model="childForm.photo" />
         <div class="form-row">
           <div class="form-group">
             <label>שם פרטי *</label>
@@ -755,6 +759,7 @@ import AppLayout from '@/Layouts/AppLayout.vue'
 import PhotoLightbox from '@/Components/PhotoLightbox.vue'
 import DateText from '@/Components/DateText.vue'
 import GregorianField from '@/Components/GregorianField.vue'
+import PhotoPicker from '@/Components/PhotoPicker.vue'
 import { gregorianToHebrew, hebrewToGregorian } from '@/utils/hebrewDate'
 import { renderRichText } from '@/utils/richText'
 
@@ -1060,7 +1065,7 @@ const parentForm    = reactive({
 
 function openAddParent() {
   parentForm.first_name = ''; parentForm.last_name = ''; parentForm.gender = ''
-  parentForm.birth_date_gregorian = ''; parentForm.birth_date_hebrew = ''; parentForm.existing_id = null
+  parentForm.birth_date_gregorian = ''; parentForm.birth_date_hebrew = ''; parentForm.existing_id = null; parentForm.photo = null
   parentTab.value = 'new'; parentSearch.value = ''
   showAddParent.value = true
 }
@@ -1089,6 +1094,7 @@ function submitParent() {
         gender:               parentForm.gender,
         birth_date_gregorian: parentForm.birth_date_gregorian || null,
         birth_date_hebrew:    parentForm.birth_date_hebrew || null,
+        ...(parentForm.photo ? { profile_photo: parentForm.photo } : {}),
       }
   router.post(`/people/${props.person.id}/parent`, payload, {
     onSuccess: () => { showAddParent.value = false },
@@ -1119,7 +1125,7 @@ const spouseSearch  = ref('')
 const savingSpouse  = ref(false)
 const spouseForm    = reactive({
   first_name: '', last_name: '', gender: '', birth_date_gregorian: '', birth_date_hebrew: '',
-  marriage_date_gregorian: '', marriage_date_hebrew: '', existing_id: null,
+  marriage_date_gregorian: '', marriage_date_hebrew: '', existing_id: null, photo: null,
 })
 
 const filteredForSpouse = computed(() => {
@@ -1157,8 +1163,9 @@ function submitSpouse() {
       marriage_date_gregorian: spouseForm.marriage_date_gregorian || null,
       marriage_date_hebrew:    spouseForm.marriage_date_hebrew    || null,
       spouse_id:               props.person.id,
+      ...(spouseForm.photo ? { profile_photo: spouseForm.photo } : {}),
     }, {
-      onSuccess: () => { showAddSpouse.value = false },
+      onSuccess: () => { showAddSpouse.value = false; spouseForm.photo = null },
       onFinish:  () => { savingSpouse.value = false },
     })
   }
@@ -1168,12 +1175,12 @@ function submitSpouse() {
 const showAddSibling = ref(false)
 const savingSibling  = ref(false)
 const siblingForm    = reactive({
-  first_name: '', last_name: '', gender: '', birth_date_gregorian: '', birth_date_hebrew: '',
+  first_name: '', last_name: '', gender: '', birth_date_gregorian: '', birth_date_hebrew: '', photo: null,
 })
 
 function openAddSibling() {
   siblingForm.first_name = ''; siblingForm.last_name = ''
-  siblingForm.gender = ''; siblingForm.birth_date_gregorian = ''; siblingForm.birth_date_hebrew = ''
+  siblingForm.gender = ''; siblingForm.birth_date_gregorian = ''; siblingForm.birth_date_hebrew = ''; siblingForm.photo = null
   showAddSibling.value = true
 }
 
@@ -1185,6 +1192,7 @@ function submitSibling() {
     gender:               siblingForm.gender,
     birth_date_gregorian: siblingForm.birth_date_gregorian || null,
     birth_date_hebrew:    siblingForm.birth_date_hebrew || null,
+    ...(siblingForm.photo ? { profile_photo: siblingForm.photo } : {}),
   }, {
     onSuccess: () => { showAddSibling.value = false },
     onFinish:  () => { savingSibling.value = false },
@@ -1196,12 +1204,12 @@ const showAddChild = ref(false)
 const savingChild  = ref(false)
 const childForm    = reactive({
   first_name: '', last_name: '', gender: '', birth_date_gregorian: '', birth_date_hebrew: '',
-  add_spouse_as_parent: true, co_parent_id: null,
+  add_spouse_as_parent: true, co_parent_id: null, photo: null,
 })
 
 function openAddChild() {
   childForm.first_name = ''; childForm.last_name = ''; childForm.gender = ''
-  childForm.birth_date_gregorian = ''; childForm.birth_date_hebrew = ''
+  childForm.birth_date_gregorian = ''; childForm.birth_date_hebrew = ''; childForm.photo = null
   // ברירת מחדל: בן/בת הזוג היחיד/ה הוא ההורה השני — זה המצב הרגיל,
   // והורדת הסימון היא הצהרה מפורשת שהילד משויך להורה אחד בלבד
   childForm.add_spouse_as_parent = true; childForm.co_parent_id = null
@@ -1230,6 +1238,7 @@ function submitChild() {
     birth_date_hebrew:    childForm.birth_date_hebrew || null,
     parent_ids:           parentIds,
     explicit_parents:     explicit,
+    ...(childForm.photo ? { profile_photo: childForm.photo } : {}),
   }, {
     onSuccess: () => { showAddChild.value = false },
     onFinish:  () => { savingChild.value = false },

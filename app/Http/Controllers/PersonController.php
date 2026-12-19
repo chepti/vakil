@@ -132,6 +132,7 @@ class PersonController extends Controller
             'children.*.last_name'  => 'nullable|string|max:100',
             'children.*.gender'     => 'required_with:children|in:male,female',
             'children.*.birth_date_gregorian' => 'nullable|date',
+            'profile_photo'         => 'nullable|image|max:10240',
         ]);
 
         $person = Person::create([
@@ -150,6 +151,8 @@ class PersonController extends Controller
             'email'                => $data['email'] ?? null,
             'created_by'           => Auth::id(),
         ]);
+
+        $this->attachNewPhoto($request, $person);
 
         // קשרי הורים — explicit_parents מסמן שיוך מפורש שגובר על המיזוג האוטומטי של בני-זוג
         $explicit = (bool) ($data['explicit_parents'] ?? false);
@@ -356,6 +359,7 @@ class PersonController extends Controller
             'gender'               => 'required_without:existing_id|in:male,female',
             'birth_date_gregorian' => 'nullable|date',
             'birth_date_hebrew'    => 'nullable|string|max:50',
+            'profile_photo'        => 'nullable|image|max:10240',
         ]);
 
         if (!empty($data['existing_id'])) {
@@ -369,6 +373,7 @@ class PersonController extends Controller
                 'birth_date_hebrew'    => $data['birth_date_hebrew'] ?? null,
                 'created_by'           => Auth::id(),
             ]);
+            $this->attachNewPhoto($request, $parent);
             $parentId = $parent->id;
         }
 
@@ -431,6 +436,7 @@ class PersonController extends Controller
             'gender'               => 'required|in:male,female',
             'birth_date_gregorian' => 'nullable|date',
             'birth_date_hebrew'    => 'nullable|string|max:50',
+            'profile_photo'        => 'nullable|image|max:10240',
         ]);
 
         $sibling = Person::create([
@@ -441,6 +447,7 @@ class PersonController extends Controller
             'birth_date_hebrew'    => $data['birth_date_hebrew'] ?? null,
             'created_by'           => Auth::id(),
         ]);
+        $this->attachNewPhoto($request, $sibling);
 
         $parentIds = $person->parents()->pluck('people.id');
         foreach ($parentIds as $parentId) {
@@ -774,6 +781,23 @@ class PersonController extends Controller
         }
 
         return response()->json(['ok' => true, 'parent_ids' => $parentIds]);
+    }
+
+    /** תמונת פרופיל שצורפה בטופס הוספת דמות (העלאה או הדבקה) */
+    private function attachNewPhoto(Request $request, Person $person): void
+    {
+        $file = $request->file('profile_photo');
+        if (! $file) return;
+
+        $path = $file->store('avatars', 'public');
+        Photo::create([
+            'person_id'     => $person->id,
+            'thumb_path'    => $path,
+            'original_path' => $path,
+            'taken_year'    => null,
+            'uploaded_by'   => Auth::id(),
+        ]);
+        $person->update(['profile_photo' => $path, 'profile_photo_year' => (int) date('Y')]);
     }
 
     private function formatMini(Person $p): array

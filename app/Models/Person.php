@@ -50,19 +50,28 @@ class Person extends Model
         static::created(function (Person $person) {
             if (! Auth::check()) return;
 
-            try {
-                $recipients = \App\Models\User::where('notify_new_person', true)
-                    ->where('status', 'active')
-                    ->whereNotNull('email')
-                    ->where('id', '!=', Auth::id())
-                    ->get();
+            // שליחת המיילים אחרי שהתשובה כבר נשלחה לדפדפן: SMTP סינכרוני לכל מנוי
+            // גרם לשמירה לתקוע עשרות שניות בלי חיווי הצלחה.
+            $actorId = Auth::id();
+            app()->terminating(function () use ($person, $actorId) {
+                try {
+                    $recipients = \App\Models\User::where('notify_new_person', true)
+                        ->where('status', 'active')
+                        ->whereNotNull('email')
+                        ->where('id', '!=', $actorId)
+                        ->get();
 
-                foreach ($recipients as $user) {
-                    Mail::to($user->email)->send(new \App\Mail\NewPersonMail($person, $user->name));
+                    foreach ($recipients as $user) {
+                        try {
+                            Mail::to($user->email)->send(new \App\Mail\NewPersonMail($person, $user->name));
+                        } catch (\Throwable $e) {
+                            report($e);
+                        }
+                    }
+                } catch (\Throwable $e) {
+                    report($e);
                 }
-            } catch (\Throwable $e) {
-                report($e);
-            }
+            });
         });
     }
 
