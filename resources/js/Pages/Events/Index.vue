@@ -312,7 +312,7 @@ const upcoming = computed(() =>
 
 <style scoped>
 .events-page {
-  max-width: 980px;
+  max-width: min(1500px, 95%);
   margin: 0 auto;
   padding: 1.5rem 1.5rem 3rem;
   font-family: 'Rubik', sans-serif;
@@ -474,5 +474,9 @@ const upcoming = computed(() =>
   .greg-day { font-size: 0.82rem; }
   .heb-day { font-size: 0.68rem; }
   .cell-event, .cell-birthday { font-size: 0.62rem; }
+}
+
+@media (max-width: 640px) {
+  .events-page { max-width: 100%; padding-left: 0.6rem; padding-right: 0.6rem; }
 }
 </style>

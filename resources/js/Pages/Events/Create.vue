@@ -48,7 +48,7 @@ function submit() {
 
 <style scoped>
 .event-form-page {
-  max-width: 760px;
+  max-width: min(1500px, 95%);
   margin: 0 auto;
   padding: 2rem 1.5rem;
   font-family: 'Rubik', sans-serif;
@@ -61,4 +61,8 @@ function submit() {
 }
 h1 { font-size: 1.5rem; color: #1a3a6b; margin: 0; }
 .btn-back { color: #2d6be4; text-decoration: none; font-size: 0.9rem; white-space: nowrap; }
+
+@media (max-width: 640px) {
+  .event-form-page { max-width: 100%; padding-left: 0.6rem; padding-right: 0.6rem; }
+}
 </style>

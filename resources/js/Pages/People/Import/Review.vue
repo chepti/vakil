@@ -234,7 +234,7 @@ function submit() {
 
 <style scoped>
 .review-page {
-  max-width: 980px;
+  max-width: min(1500px, 95%);
   margin: 0 auto;
   padding: 2rem 1.5rem;
   font-family: 'Rubik', sans-serif;
@@ -511,5 +511,9 @@ textarea { resize: vertical; }
   border: 1.5px solid #d1dce8;
   display: inline-flex;
   align-items: center;
+}
+
+@media (max-width: 640px) {
+  .review-page { max-width: 100%; padding-left: 0.6rem; padding-right: 0.6rem; }
 }
 </style>

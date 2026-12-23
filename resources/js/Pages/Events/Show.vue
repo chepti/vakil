@@ -208,7 +208,7 @@ function destroy() {
 
 <style scoped>
 .event-show {
-  max-width: 720px;
+  max-width: min(1500px, 95%);
   margin: 0 auto;
   padding: 1.5rem 1.5rem 3rem;
   font-family: 'Rubik', sans-serif;
@@ -352,4 +352,8 @@ h1 { font-size: 1.6rem; color: #1a3a6b; margin: 0.6rem 0 0.5rem; }
   font-family: 'Rubik', sans-serif; font-weight: 600;
 }
 .add-blessing button:disabled { opacity: 0.5; cursor: not-allowed; }
+
+@media (max-width: 640px) {
+  .event-show { max-width: 100%; padding-left: 0.6rem; padding-right: 0.6rem; }
+}
 </style>

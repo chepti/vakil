@@ -133,7 +133,7 @@ const isActivityActive = computed(() => {
 }
 
 .nav-inner {
-  max-width: 1100px;
+  max-width: min(1500px, 95%);
   margin: 0 auto;
   padding: 0 1.5rem;
   height: 60px;
@@ -344,7 +344,7 @@ const isActivityActive = computed(() => {
 
 /* Flash */
 .flash-success {
-  max-width: 1100px;
+  max-width: min(1500px, 95%);
   margin: 1rem auto 0;
   padding: 0.75rem 1.5rem;
   background: #d1fae5;

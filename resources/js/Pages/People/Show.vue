@@ -1419,7 +1419,7 @@ function formatDate(d)  {
 </script>
 
 <style scoped>
-.show-page { max-width: 900px; margin: 0 auto; padding: 2rem 1.5rem; font-family: 'Rubik', sans-serif; }
+.show-page { max-width: min(1500px, 95%); margin: 0 auto; padding: 2rem 1.5rem; font-family: 'Rubik', sans-serif; }
 
 /* ─── Hero ─── */
 .person-hero {
@@ -1759,4 +1759,8 @@ textarea { resize: vertical; }
 .bless-card { display:flex; align-items:center; gap:.5rem; background:#fdecef; color:#d6336c; border-radius:999px; padding:.45rem 1.1rem; margin:0 0 1rem; width:fit-content; font-size:.92rem; animation: bless-pop .5s ease; }
 .bless-who { color:#9a4a63; font-size:.85rem; }
 @keyframes bless-pop { 0%{transform:scale(.6);opacity:0} 70%{transform:scale(1.08)} 100%{transform:scale(1);opacity:1} }
+
+@media (max-width: 640px) {
+  .show-page { max-width: 100%; padding-left: 0.6rem; padding-right: 0.6rem; }
+}
 </style>

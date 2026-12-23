@@ -362,7 +362,7 @@ function deleteUser(u) {
 
 <style scoped>
 .admin-page {
-  max-width: 1050px;
+  max-width: min(1500px, 95%);
   margin: 0 auto;
   padding: 2rem 1.5rem;
   font-family: 'Rubik', sans-serif;
@@ -499,5 +499,9 @@ function deleteUser(u) {
   .summary-cards { grid-template-columns: repeat(2, 1fr); }
   .data-table { font-size: 0.8rem; }
   .actions { flex-direction: column; }
+}
+
+@media (max-width: 640px) {
+  .admin-page { max-width: 100%; padding-left: 0.6rem; padding-right: 0.6rem; }
 }
 </style>

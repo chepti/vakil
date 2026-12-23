@@ -157,13 +157,13 @@ function submit() {
 
 <style scoped>
 .form-page {
-  max-width: 1100px;
+  max-width: min(1500px, 95%);
   margin: 0 auto;
   padding: 2rem 1.5rem;
   font-family: 'Rubik', sans-serif;
 }
 
-.form-container { max-width: 700px; margin: 0 auto; }
+.form-container { max-width: 900px; margin: 0 auto; }
 
 .form-header { margin-bottom: 1.5rem; }
 
@@ -341,5 +341,9 @@ h1 {
 
 @media (max-width: 640px) {
   .story-form { padding: 1.25rem; }
+}
+
+@media (max-width: 640px) {
+  .form-page { max-width: 100%; padding-left: 0.6rem; padding-right: 0.6rem; }
 }
 </style>

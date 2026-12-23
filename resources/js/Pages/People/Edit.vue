@@ -231,7 +231,7 @@ function submitPhoto() {
 
 <style scoped>
 .edit-page {
-  max-width: 780px;
+  max-width: min(1500px, 95%);
   margin: 0 auto;
   padding: 2rem 1.5rem;
   font-family: 'Rubik', sans-serif;
@@ -337,4 +337,8 @@ textarea { resize: vertical; }
 }
 .btn-choose-photo:hover { background: #dbeafe; }
 .photo-hint { font-size: 0.78rem; color: #94a3b8; margin-top: 0.5rem; }
+
+@media (max-width: 640px) {
+  .edit-page { max-width: 100%; padding-left: 0.6rem; padding-right: 0.6rem; }
+}
 </style>

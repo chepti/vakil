@@ -94,7 +94,7 @@ function initials(name) {
 
 <style scoped>
 .stories-page {
-  max-width: 1100px;
+  max-width: min(1500px, 95%);
   margin: 0 auto;
   padding: 2rem 1.5rem;
   font-family: 'Rubik', sans-serif;
@@ -329,5 +329,9 @@ h1 {
   .stories-grid { grid-template-columns: 1fr; }
   h1 { font-size: 1.4rem; }
   .header-content { flex-wrap: wrap; }
+}
+
+@media (max-width: 640px) {
+  .stories-page { max-width: 100%; padding-left: 0.6rem; padding-right: 0.6rem; }
 }
 </style>

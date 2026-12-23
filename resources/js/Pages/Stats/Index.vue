@@ -393,7 +393,7 @@ function downloadLocations() {
 
 <style scoped>
 .stats-page {
-  max-width: 1000px;
+  max-width: min(1500px, 95%);
   margin: 0 auto;
   padding: 2rem 1.5rem;
   font-family: 'Rubik', sans-serif;
@@ -563,5 +563,9 @@ ul { list-style: none; margin: 0; padding: 0; }
 @media (max-width: 720px) {
   .stat-cards { grid-template-columns: repeat(2, 1fr); }
   .stats-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 640px) {
+  .stats-page { max-width: 100%; padding-left: 0.6rem; padding-right: 0.6rem; }
 }
 </style>

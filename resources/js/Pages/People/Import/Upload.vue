@@ -55,7 +55,7 @@ function submit() {
 
 <style scoped>
 .import-page {
-  max-width: 780px;
+  max-width: min(1500px, 95%);
   margin: 0 auto;
   padding: 2rem 1.5rem;
   font-family: 'Rubik', sans-serif;
@@ -173,4 +173,8 @@ input[type="file"] {
 }
 
 .btn-cancel:hover { border-color: #aab; }
+
+@media (max-width: 640px) {
+  .import-page { max-width: 100%; padding-left: 0.6rem; padding-right: 0.6rem; }
+}
 </style>
