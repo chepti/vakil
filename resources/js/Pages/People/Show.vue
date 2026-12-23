@@ -1762,5 +1762,9 @@ textarea { resize: vertical; }
 
 @media (max-width: 640px) {
   .show-page { max-width: 100%; padding-left: 0.6rem; padding-right: 0.6rem; }
+  .person-hero { padding: 1.1rem; }
+  .family-section { padding: 1rem 0.85rem; }
+  .modal-overlay { padding: 0.4rem; }
+  .modal { padding: 1.2rem 1rem; max-width: 100%; }
 }
 </style>
